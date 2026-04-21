@@ -4,7 +4,7 @@ import Cs263project.Parser
 
 open List
 
-#eval Expr.eval (Expr.add (Expr.int 3) (Expr.int 4))
+#eval Expr.eval (Expr.binop Binop.Add (Expr.int 3) (Expr.int 4))
 
 #eval Expr.parse "(- 2 (* 5 (+ 4 4)))"
 
@@ -12,4 +12,4 @@ open List
   | .ok e    => s!"result: {Expr.eval e}"
   | .error m => s!"parse error: {m}"
 
-#eval Instr.execute [] (Instr.compile (Expr.add (Expr.int 3) (Expr.int 4)))
+#eval Instr.execute [] (Instr.compile (Expr.binop Binop.Add (Expr.int 3) (Expr.int 4)))

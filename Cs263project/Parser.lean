@@ -18,9 +18,9 @@ partial def exprP : Parser Expr := do
     ws
     skipChar ')'
     match op with
-    | '+' => return .add e1 e2
-    | '-' => return .sub e1 e2
-    | '*' => return .mul e1 e2
+    | '+' => return .binop Binop.Add e1 e2
+    | '-' => return .binop Binop.Sub e1 e2
+    | '*' => return .binop Binop.Mul e1 e2
     | _   => fail "unknown operator")
   <|> (do
     let n ← digits

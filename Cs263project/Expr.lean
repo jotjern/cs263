@@ -1,49 +1,46 @@
+inductive Binop : Type
+  | Add : Binop
+  | Sub : Binop
+  | Mul : Binop
+  deriving Repr
+
 inductive Expr : Type
   | int : Int → Expr
-  | add : Expr → Expr → Expr
-  | sub : Expr → Expr → Expr
-  | mul : Expr → Expr → Expr
+  | binop : Binop -> Expr → Expr → Expr
   deriving Repr
 
 namespace Expr
 
 def eval : Expr → Int
   | .int n     => n
-  | .add a b   => eval a + eval b
-  | .sub a b   => eval a - eval b
-  | .mul a b   => eval a * eval b
+  | .binop o a b =>
+    match o with
+      | .Add => eval a + eval b
+      | .Sub => eval a - eval b
+      | .Mul => eval a * eval b
 
 end Expr
 
 abbrev Stack := List Int
-
 inductive Instr : Type
   | Const : Int -> Instr
-  | Add : Instr
-  | Sub : Instr
-  | Mul : Instr
+  | Binop : Binop -> Instr
   deriving Repr
 
 namespace Instr
 def compile : Expr -> List Instr
   | Expr.int n => [Instr.Const n]
-  | Expr.add a b => ((List.concat (List.append (compile a) (compile b)) Instr.Add))
-  | Expr.sub a b => ((List.concat (List.append (compile a) (compile b)) Instr.Sub))
-  | Expr.mul a b => ((List.concat (List.append (compile a) (compile b)) Instr.Mul))
+  | Expr.binop o a b => ((List.concat (List.append (compile a) (compile b)) (Instr.Binop o)))
 
 def step (s : Stack) : Instr → Stack
   | Instr.Const n => n :: s
-  | Instr.Add =>
+  | Instr.Binop o =>
       match s with
-      | x :: y :: rest => (y + x) :: rest
-      | _ => s
-  | Instr.Sub =>
-      match s with
-      | x :: y :: rest => (y - x) :: rest
-      | _ => s
-  | Instr.Mul =>
-      match s with
-      | x :: y :: rest => (y * x) :: rest
+      | y :: x :: rest => (match o with
+          | .Add => x + y
+          | .Sub => x - y
+          | .Mul => x * y
+      ) :: rest
       | _ => s
 
 def execute : Stack → List Instr → Int
