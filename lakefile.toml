@@ -1,10 +1,14 @@
 name = "cs263project"
 version = "0.1.0"
-defaultTargets = ["cs263project"]
+defaultTargets = ["interpret", "execute"]
 
 [[lean_lib]]
 name = "Cs263project"
 
 [[lean_exe]]
-name = "cs263project"
-root = "Main"
+name = "interpret"
+root = "Interpret"
+
+[[lean_exe]]
+name = "execute"
+root = "Execute"
