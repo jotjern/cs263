@@ -32,18 +32,18 @@ def compile : Expr -> List Instr
   | Expr.mul a b => ((List.concat (List.append (compile a) (compile b)) Instr.Mul))
 
 def step (s : Stack) : Instr → Stack
-  | Instr.Const n => s ++ [n]
+  | Instr.Const n => n :: s
   | Instr.Add =>
       match s with
-      | x :: y :: rest => (x + y) :: rest
+      | x :: y :: rest => (y + x) :: rest
       | _ => s
   | Instr.Sub =>
       match s with
-      | x :: y :: rest => (x - y) :: rest
+      | x :: y :: rest => (y - x) :: rest
       | _ => s
   | Instr.Mul =>
       match s with
-      | x :: y :: rest => (x * y) :: rest
+      | x :: y :: rest => (y * x) :: rest
       | _ => s
 
 def execute : Stack → List Instr → Int
