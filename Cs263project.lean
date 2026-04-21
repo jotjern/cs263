@@ -11,3 +11,5 @@ open List
 #eval match Expr.parse "(- 2 (* 5 (+ 4 4)))" with
   | .ok e    => s!"result: {Expr.eval e}"
   | .error m => s!"parse error: {m}"
+
+#eval Instr.execute [] (Instr.compile (Expr.add (Expr.int 3) (Expr.int 4)))
