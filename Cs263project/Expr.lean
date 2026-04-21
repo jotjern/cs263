@@ -42,9 +42,8 @@ def step (s : Stack) : Instr → Stack
       ) :: rest
       | _ => s
 
-def execute : Stack → List Instr → Int
-  | [n], [] => n
+def execute : Stack → List Instr → Stack
   | s, inst :: rest => execute (step s inst) rest
-  | _, [] => 0
+  | s, [] => s
 
 end Instr
