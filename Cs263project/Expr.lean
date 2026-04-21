@@ -4,13 +4,19 @@ inductive Binop : Type
   | Mul : Binop
   deriving Repr
 
+inductive Instr : Type
+  | Const : Int -> Instr
+  | Binop : Binop -> Instr
+  deriving Repr
+
 inductive Expr : Type
   | int : Int → Expr
   | binop : Binop -> Expr → Expr → Expr
   deriving Repr
 
+abbrev Stack := List Int
+abbrev Program := List Instr
 namespace Expr
-
 def eval : Expr → Int
   | .int n     => n
   | .binop o a b =>
@@ -20,13 +26,6 @@ def eval : Expr → Int
       | .Mul => eval a * eval b
 
 end Expr
-
-abbrev Stack := List Int
-inductive Instr : Type
-  | Const : Int -> Instr
-  | Binop : Binop -> Instr
-  deriving Repr
-
 namespace Instr
 def compile : Expr -> List Instr
   | Expr.int n => [Instr.Const n]
