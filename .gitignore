@@ -1,0 +1,15 @@
+/.lake
+/build
+/lake-packages
+*.olean
+*.ilean
+*.hash
+
+.claude
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+*.swp
+*.swo

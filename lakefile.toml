@@ -1,0 +1,10 @@
+name = "cs263project"
+version = "0.1.0"
+defaultTargets = ["cs263project"]
+
+[[lean_lib]]
+name = "Cs263project"
+
+[[lean_exe]]
+name = "cs263project"
+root = "Main"
