@@ -47,3 +47,7 @@ def execute : Stack → List Instr → Stack
   | s, [] => s
 
 end Instr
+
+theorem compile_step_correct (e : Expr) (s : Stack) (p : Program) :
+    Instr.execute s (Instr.compile e ++ p) = Instr.execute (Expr.eval e :: s) p := by
+  sorry
