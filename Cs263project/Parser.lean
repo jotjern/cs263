@@ -25,6 +25,13 @@ partial def exprP : Parser Expr := do
   <|> (do
     let n ← digits
     return .int (Int.ofNat n))
+  <|> (do
+    skipString "false"
+    return .bool false
+  )<|> (do
+    skipString "true"
+    return .bool true
+  )
 
 def parse (s : String) : Except String Expr :=
   Parser.run (do let e ← exprP; ws; eof; return e) s
