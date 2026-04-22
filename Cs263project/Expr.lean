@@ -50,4 +50,10 @@ end Instr
 
 theorem compile_step_correct (e : Expr) (s : Stack) (p : Program) :
     Instr.execute s (Instr.compile e ++ p) = Instr.execute (Expr.eval e :: s) p := by
-  sorry
+  induction e generalizing s p with
+  | int n => rfl
+  | binop o a b iha ihb =>
+    show Instr.execute s
+        (((Instr.compile a ++ Instr.compile b).concat (Instr.Binop o)) ++ p) = _
+    rw [List.concat_eq_append, List.append_assoc, List.append_assoc, iha, ihb]
+    cases o <;> rfl
