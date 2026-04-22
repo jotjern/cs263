@@ -12,7 +12,7 @@ partial def exprP : Parser Expr := do
   (attempt do
     skipChar '('
     ws
-    let op ← pchar '+' <|> pchar '-' <|> pchar '*'
+    let op ← pchar '+' <|> pchar '-' <|> pchar '*' <|> pchar '>' <|> pchar '<'
     let e1 ← exprP
     let e2 ← exprP
     ws
@@ -21,6 +21,8 @@ partial def exprP : Parser Expr := do
     | '+' => return .binop Binop.Add e1 e2
     | '-' => return .binop Binop.Sub e1 e2
     | '*' => return .binop Binop.Mul e1 e2
+    | '>' => return .binop Binop.Gt e1 e2
+    | '<' => return .binop Binop.Lt e1 e2
     | _   => fail "unknown operator")
   <|> (do
     let n ← digits

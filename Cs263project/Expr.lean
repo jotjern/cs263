@@ -2,6 +2,8 @@ inductive Binop : Type
   | Add : Binop
   | Sub : Binop
   | Mul : Binop
+  | Lt : Binop
+  | Gt : Binop
   deriving Repr
 
 inductive Value : Type
@@ -32,6 +34,8 @@ def applyBinop : Binop → Value → Value → Value
   | .Add, .int x, .int y => .int (x + y)
   | .Sub, .int x, .int y => .int (x - y)
   | .Mul, .int x, .int y => .int (x * y)
+  | .Lt, .int x, .int y => .bool (x < y)
+  | .Gt, .int x, .int y => .bool (x > y)
   | _,    _,      _      => .int 0
 
 namespace Expr
