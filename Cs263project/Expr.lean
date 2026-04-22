@@ -48,7 +48,7 @@ def execute : Stack → List Instr → Stack
 
 end Instr
 
-theorem compile_step_correct (e : Expr) (s : Stack) (p : Program) :
+theorem compile_correct' (e : Expr) (s : Stack) (p : Program) :
     Instr.execute s (Instr.compile e ++ p) = Instr.execute (Expr.eval e :: s) p := by
   induction e generalizing s p with
   | int n => rfl
@@ -57,3 +57,8 @@ theorem compile_step_correct (e : Expr) (s : Stack) (p : Program) :
         (((Instr.compile a ++ Instr.compile b).concat (Instr.Binop o)) ++ p) = _
     rw [List.concat_eq_append, List.append_assoc, List.append_assoc, iha, ihb]
     cases o <;> rfl
+
+theorem compile_correct (e : Expr) :
+    Instr.execute [] (Instr.compile e) = [Expr.eval e] := by
+  have h := compile_correct' e [] []
+  simpa using h
