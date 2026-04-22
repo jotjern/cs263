@@ -35,11 +35,11 @@ def step (s : Stack) : Instr → Stack
   | Instr.Const n => n :: s
   | Instr.Binop o =>
       match s with
-      | y :: x :: rest => (match o with
-          | .Add => x + y
-          | .Sub => x - y
-          | .Mul => x * y
-      ) :: rest
+      | y :: x :: rest =>
+          (match o with
+           | .Add => x + y
+           | .Sub => x - y
+           | .Mul => x * y) :: rest
       | _ => s
 
 def execute : Stack → List Instr → Stack
