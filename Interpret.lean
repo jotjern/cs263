@@ -7,7 +7,7 @@ def main (args : List String) : IO UInt32 := do
     let src ← IO.FS.readFile path
     match Expr.parse src with
     | .ok e => do
-      IO.println (Expr.eval e)
+      IO.println (Expr.eval [] e)
       return 0
     | .error m => do
       IO.eprintln s!"parse error: {m}"

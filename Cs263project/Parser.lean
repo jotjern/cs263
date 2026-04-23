@@ -7,6 +7,11 @@ open Std.Internal.Parsec.String
 
 namespace Expr
 
+def identP : Parser String := do
+  let c ← satisfy (fun c => c.isAlpha || c = '_')
+  let rest ← manyChars (satisfy (fun c => c.isAlphanum || c = '_'))
+  return s!"{c}{rest}"
+
 partial def exprP : Parser Expr := do
   ws
   (attempt do
@@ -27,13 +32,24 @@ partial def exprP : Parser Expr := do
   <|> (do
     let n ← digits
     return .int (Int.ofNat n))
+  <|> (attempt do
+        skipString "let"
+        ws
+        skipChar '('
+        ws
+        let x ← identP
+        let v ← exprP
+        ws
+        skipChar ')'
+        let body ← exprP
+        return .letexpr x v body)
   <|> (do
-    skipString "false"
-    return .bool false
-  )<|> (do
-    skipString "true"
-    return .bool true
-  )
+        let s ← identP
+        match s with
+        | "true"  => return .bool true
+        | "false" => return .bool false
+        | "let"   => fail "unexpected keyword 'let'"
+        | _       => return .var s)
 
 def parse (s : String) : Except String Expr :=
   Parser.run (do let e ← exprP; ws; eof; return e) s
