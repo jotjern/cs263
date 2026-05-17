@@ -43,12 +43,20 @@ partial def exprP : Parser Expr := do
         skipChar ')'
         let body ← exprP
         return .letexpr x v body)
+  <|> (attempt do
+        skipString "if"
+        ws
+        let c ← exprP
+        let t ← exprP
+        let e ← exprP
+        return .ifexpr c t e)
   <|> (do
         let s ← identP
         match s with
         | "true"  => return .bool true
         | "false" => return .bool false
         | "let"   => fail "unexpected keyword 'let'"
+        | "if"    => fail "unexpected keyword 'if'"
         | _       => return .var s)
 
 def parse (s : String) : Except String Expr :=
